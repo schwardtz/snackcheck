@@ -23,7 +23,17 @@ export function SnackCard({ snack, index }: { snack: Snack; index: number }) {
       whileTap={{ scale: 0.94, rotate: tilt * -1.5 }}
     >
       <div className={`card-photo cat-${snack.category}`}>
-        {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span className="card-emoji" aria-hidden>{CATEGORY_EMOJI[snack.category]}</span>}
+        {thumb ? (
+          <>
+            {/* A blurred copy fills the tile so the real photo can be shown whole, uncropped. */}
+            <img className="card-photo-bg" src={thumb} alt="" aria-hidden loading="lazy" />
+            <span className="card-photo-fit">
+              <img src={thumb} alt="" loading="lazy" />
+            </span>
+          </>
+        ) : (
+          <span className="card-emoji" aria-hidden>{CATEGORY_EMOJI[snack.category]}</span>
+        )}
         {snack.wouldBuyAgain && <span className="badge">buy again!</span>}
       </div>
       <div className="card-body">
